@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "AraaTaxi Driver",
+    "slug": "araataxi-driver",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "splash": { "backgroundColor": "#0f172a", "resizeMode": "contain" },
+    "android": {
+      "package": "ss.araataxi.driver",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "INTERNET"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "ss.araataxi.driver",
+      "infoPlist": {
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "AraaTaxi needs your location while driving so riders can find you and you can receive trip offers."
+      }
+    },
+    "extra": { "apiUrl": "http://10.0.2.2:8000/api/v1" }
+  }
+}

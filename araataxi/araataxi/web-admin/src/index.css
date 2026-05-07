@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { font-family: 'Inter', system-ui, sans-serif; }
+.leaflet-container { width: 100%; height: 100%; }
+
+.card { @apply bg-white rounded-2xl shadow-sm border border-slate-200 p-5; }
+.stat-num { @apply text-3xl font-bold text-araa-ink; }
+.stat-label { @apply text-xs uppercase tracking-wide text-slate-500; }
+.btn-primary { @apply bg-araa-500 hover:bg-araa-600 text-white font-medium px-4 py-2 rounded-lg transition; }
+.btn-emergency { @apply bg-emergency-500 hover:bg-emergency-600 text-white font-medium px-4 py-2 rounded-lg transition; }
+.input { @apply w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-araa-500; }

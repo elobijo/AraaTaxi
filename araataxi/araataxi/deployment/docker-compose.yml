@@ -1,0 +1,48 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgis/postgis:15-3.4
+    environment:
+      POSTGRES_USER: araa
+      POSTGRES_PASSWORD: araa
+      POSTGRES_DB: araataxi
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U araa -d araataxi"]
+      interval: 10s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  # Self-hosted OSRM with the South Sudan OSM extract (free from Geofabrik).
+  # On first boot, run scripts/init-osrm.sh to download + pre-process the PBF.
+  osrm:
+    image: osrm/osrm-backend:latest
+    command: >
+      osrm-routed --algorithm mld /data/south-sudan-latest.osrm
+    volumes: [./osrm-data:/data]
+    ports: ["5000:5000"]
+    restart: unless-stopped
+
+  api:
+    build: ../backend
+    env_file: ../backend/.env
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+    ports: ["8000:8000"]
+    restart: unless-stopped
+
+  admin:
+    build:
+      context: ../web-admin
+      dockerfile: Dockerfile
+    ports: ["5173:80"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
